@@ -31,6 +31,12 @@ namespace Regex_Сизов
             InitializeComponent();
             init = this;
         }
+        public void LoadPassport()
+        {
+            lv_passport.Items.Clear();
+            foreach (Classes.Passport Passport in Passports)
+                lv_passport.Items.Add(Passport);
+        }
 
         private void Add(object sender, RoutedEventArgs e)
         {
