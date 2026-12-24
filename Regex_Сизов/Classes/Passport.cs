@@ -1,7 +1,5 @@
 ﻿namespace Regex_Сизов.Classes
 {
-    public class Passport
-    {
         public class Passport
         {
             public string Name { get; set; }
@@ -14,5 +12,4 @@
             public string DateOfBirth { get; set; }
             public string PlaceOfBirth { get; set; }
         }
-    }
 }
