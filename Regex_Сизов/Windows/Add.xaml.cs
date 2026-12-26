@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Globalization;
+using System.Windows;
 
 namespace Regex_Сизов.Windows
 {
@@ -46,6 +48,45 @@ namespace Regex_Сизов.Windows
             if (string.IsNullOrEmpty(LastName.Text) || !Classes.common.CheckRegex.Match("^[а-яА-Я]*$", LastName.Text))
             {
                 MessageBox.Show("Не правильно указано отчество пользователя");
+                return;
+            }
+            if (string.IsNullOrEmpty(Issued.Text) || !Classes.common.CheckRegex.Match("^[а-яА-Я]*$", Issued.Text))
+            {
+                MessageBox.Show("Не правильно указано место выдачи");
+                return;
+            }
+            bool isValid = DateTime.TryParseExact(
+                DateOfIssued.Text,
+                "dd.MM.yyyy",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out DateTime date
+            ) && date <= DateTime.Today; ;
+            if (!isValid)
+            {
+                MessageBox.Show("Введите корректную дату выдачии");
+                return;
+            }
+            if (string.IsNullOrEmpty(DepartmentCode.Text) || !Classes.common.CheckRegex.Match(@"^\d{3}-\d{3}$", DepartmentCode.Text))
+            {
+                MessageBox.Show("Не правильно указано код подразделения");
+                return;
+            }
+            if (string.IsNullOrEmpty(SeriesAndNumber.Text) || !Classes.common.CheckRegex.Match(@"^\d{4}\s\d{6}$", SeriesAndNumber.Text))
+            {
+                MessageBox.Show("Не правильно указана серия и номер паспорта");
+                return;
+            }
+            bool isValid2 = DateTime.TryParseExact(
+                    DateOfBirth.Text,
+                    "dd.MM.yyyy",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out DateTime date
+                ) && date <= DateTime.Today; ;
+            if (!isValid2)
+            {
+                MessageBox.Show("Введите корректную дату рождения");
                 return;
             }
 
