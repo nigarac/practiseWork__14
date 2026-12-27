@@ -50,11 +50,6 @@ namespace Regex_Сизов.Windows
                 MessageBox.Show("Не правильно указано отчество пользователя");
                 return;
             }
-            if (string.IsNullOrEmpty(Issued.Text) || !Classes.common.CheckRegex.Match("^[а-яА-Я]*$", Issued.Text))
-            {
-                MessageBox.Show("Не правильно указано место выдачи");
-                return;
-            }
             bool isValid = DateTime.TryParseExact(
                 DateOfIssued.Text,
                 "dd.MM.yyyy",
@@ -82,18 +77,32 @@ namespace Regex_Сизов.Windows
                     "dd.MM.yyyy",
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.None,
-                    out DateTime date
-                ) && date <= DateTime.Today; ;
+                    out DateTime date2
+                ) && date2 <= DateTime.Today; ;
             if (!isValid2)
             {
                 MessageBox.Show("Введите корректную дату рождения");
                 return;
             }
-
+            if (string.IsNullOrWhiteSpace(Issued.Text) || !Classes.common.CheckRegex.Match(@"^[а-яА-ЯёЁ0-9 .№,-]+$", Issued.Text))
+            {
+                MessageBox.Show("Неправильно указано место выдачи");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(PlaceOfBirth.Text) || !Classes.common.CheckRegex.Match(@"^[а-яА-ЯёЁ0-9 .,-]+$", PlaceOfBirth.Text))
+            {
+                MessageBox.Show("Неправильно указано место рождения");
+                return;
+            }
             if (EditPassports == null)
             {
                 EditPassports = new Classes.Passport();
                 MainWindow.init.Passports.Add(EditPassports);
+            }
+            if (date < date2)
+            {
+                MessageBox.Show("Дата выдачи не может быть раньше даты рождения");
+                return;
             }
 
             EditPassports.Name = Name.Text;
